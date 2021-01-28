@@ -13,7 +13,7 @@ PROGNAME=xvfb-run
 SERVERNUM=99
 AUTHFILE=
 ERRORFILE=/dev/null
-XVFBARGS="-screen 0 1280x1024x24"
+XVFBARGS="-screen 0 1280x1024x24 -noreset"
 LISTENTCP="-nolisten tcp"
 XAUTHPROTO=.
 
