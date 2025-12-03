@@ -1,3 +1,9 @@
+xorg-server (2:21.1.21-1tearfree1) unstable; urgency=medium
+
+  * backport tearfree support in modesetting driver from upstream MR #1006 and #1042
+
+ -- Gabriel FORTE <gab@chx-labs.org>  Wed Dec  3 11:31:15 CET 2025
+
 xorg-server (2:21.1.21-1) unstable; urgency=medium
 
   * New upstream release.

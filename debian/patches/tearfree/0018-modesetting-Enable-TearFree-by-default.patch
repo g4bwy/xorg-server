@@ -1,0 +1,49 @@
+From 7da3e0ed5c6cb8fa075e0a33b1d40e62354bd590 Mon Sep 17 00:00:00 2001
+From: Sultan Alsawaf <sultan@kerneltoast.com>
+Date: Sat, 16 Dec 2023 11:05:33 -0800
+Subject: [PATCH 18/18] modesetting: Enable TearFree by default
+
+TearFree support has been available in the modesetting driver for a year
+with no issues reported. The code is mature and robust, with error handling
+that's been vetted across many hardware configurations.
+
+Notably, TearFree is also the only way to achieve a tear-free desktop with
+mismatched displays and transformed CRTCs.
+
+Enable TearFree by default for a smooth desktop experience out of the box.
+
+Signed-off-by: Sultan Alsawaf <sultan@kerneltoast.com>
+---
+ hw/xfree86/drivers/modesetting/driver.c        | 2 +-
+ hw/xfree86/drivers/modesetting/modesetting.man | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/hw/xfree86/drivers/modesetting/driver.c b/hw/xfree86/drivers/modesetting/driver.c
+index bac3c828d..a7f8a64de 100644
+--- a/hw/xfree86/drivers/modesetting/driver.c
++++ b/hw/xfree86/drivers/modesetting/driver.c
+@@ -1377,7 +1377,7 @@ PreInit(ScrnInfoPtr pScrn, int flags)
+     }
+ 
+     /* TearFree requires glamor and, if PageFlip is enabled, universal planes */
+-    if (xf86ReturnOptValBool(ms->drmmode.Options, OPTION_TEARFREE, FALSE)) {
++    if (xf86ReturnOptValBool(ms->drmmode.Options, OPTION_TEARFREE, TRUE)) {
+         if (pScrn->is_gpu) {
+             xf86DrvMsg(pScrn->scrnIndex, X_WARNING,
+                        "TearFree cannot synchronize PRIME; use 'PRIME Synchronization' instead\n");
+diff --git a/hw/xfree86/drivers/modesetting/modesetting.man b/hw/xfree86/drivers/modesetting/modesetting.man
+index 9e40b04f3..ea761e8a0 100644
+--- a/hw/xfree86/drivers/modesetting/modesetting.man
++++ b/hw/xfree86/drivers/modesetting/modesetting.man
+@@ -118,7 +118,7 @@ as rotated and scaled CRTCs. When PageFlip is enabled, fullscreen DRI
+ applications will still have the discretion to not use tearing prevention.
+ .br
+ The default is
+-.B off.
++.B on.
+ .TP
+ .SH "SEE ALSO"
+ @xservername@(@appmansuffix@), @xconfigfile@(@filemansuffix@), Xserver(@appmansuffix@),
+-- 
+2.51.0
+
